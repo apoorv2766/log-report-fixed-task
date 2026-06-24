@@ -1,0 +1,50 @@
+{
+    "results": {
+        "tool": {
+            "name": "pytest",
+            "version": "8.4.1"
+        },
+        "summary": {
+            "tests": 3,
+            "passed": 2,
+            "failed": 1,
+            "skipped": 0,
+            "pending": 0,
+            "other": 0,
+            "start": 1782281016.3218677,
+            "stop": 1782281016.3411481
+        },
+        "tests": [
+            {
+                "name": "test_outputs.py::test_success_criterion_1_report_exists",
+                "status": "passed",
+                "duration": 0.0002992370000356459,
+                "start": 1782281016.3286257,
+                "stop": 1782281016.329484,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_success_criterion_2_json_schema",
+                "status": "passed",
+                "duration": 0.00025130399990302976,
+                "start": 1782281016.329593,
+                "stop": 1782281016.3302908,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_success_criterion_3_expected_values",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.00036664099934569094,
+                "start": 1782281016.3303952,
+                "stop": 1782281016.3406935,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "def test_success_criterion_3_expected_values():\n        \"\"\"Success criterion 3: values match the provided access.log exactly.\"\"\"\n        with REPORT_PATH.open(\"r\", encoding=\"utf-8\") as f:\n            data = json.load(f)\n    \n>       assert data == {\n            \"total_requests\": 6,\n            \"unique_ips\": 3,\n            \"top_path\": \"/index.html\",\n        }\nE       AssertionError: assert {'top_path': ...nique_ips': 3} == {'top_path': ...nique_ips': 3}\nE         \nE         Omitting 2 identical items, use -vv to show\nE         Differing items:\nE         {'total_requests': 999} != {'total_requests': 6}\nE         Use -v to get more diff\n\n/tests/test_outputs.py:29: AssertionError",
+                "message": "The test failed in the call phase due to an assertion error"
+            }
+        ]
+    }
+}
